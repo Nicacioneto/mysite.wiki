@@ -37,11 +37,8 @@ Adicionando a chave official GPG do docker
 Adicionando o repositório da versão estável para arquitetura amd64:
 
 `$ sudo add-apt-repository \`
-
    `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \`
-
    `$(lsb_release -cs) \`
-
    `"stable"`
 
 
