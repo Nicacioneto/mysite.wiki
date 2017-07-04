@@ -12,66 +12,66 @@
 
 Primeiramente devemos instalar o docker. Podemos instalar executando o script para adicionar um repositório e instalar o pacote Docker:
 
-	Curl -sSL https://get.docker.com | sh
+`Curl -sSL https://get.docker.com | sh`
 
 Após instalar o docker podemos inicia-lo
 
-	/etc/init.d/docker start
+`/etc/init.d/docker start`
 
 Vamos conferir se o Docker realmente está rodando
 
-  ps -ef | grep docker
+`ps -ef | grep docker`
 
 Vamos verirficar se existe algum Container rodando 
 
-  docker ps
+`docker ps`
 
 Vamos verificar se existe alguma imagem baixada pelo docker
 
-  docker images
+`docker images`
 
 Vamos criar um container do ubunto com o docker, e após o download da imagem, o docker irá executar o processo /bin/bash, que consiste em executar o terminal do ubuntu.
 
-  docker run -i -t ubuntu:16.04 /bin/bash
+`docker run -i -t ubuntu:16.04 /bin/bash`
 
 Se esta imagem não existir no meu repositório local ele irá fazer o download desta imagem  do repositório do docker
 
 Vamos agora comprovar que estamos em outra maquina
 
-  cat/etc/issue
+`cat/etc/issue`
 
 Vamos verificar os processos que estão sendo executados no meu container
 
-  ps ef
+`ps ef`
 
 Vamos sair do nosso container, permitindo que ele ainda continue rodando
 
-  ctrl p q
+`ctrl p q`
 
 Vamos agora voltar para o nosso container
 
-  docker attach 'container_id'
+`docker attach 'container_id'`
 
 OBS: digite docker ps e copie o container_id do seu container
 
 Vamos começar a criar nosso ambiente de desenvolvimento instalando dependências de que necessitamos para executar nosso projeto
 
-  sudo apt-get update
-  etc ...
+`sudo apt-get update`
+`etc ...`
 
 vamos verificar as alterações que fizemos em nosso container. Saímos do container ctrl p q
 
-  docker diff 'container_id'
+`docker diff 'container_id'`
 
 Precisamos salvar nossas alterações, criando uma imagem com todas as dependências que instalamos.
 
-  git commit 'container_id' ambiente/ubuntu:1.0
+`git commit 'container_id' ambiente/ubuntu:1.0`
 
 onde ambiente/ubuntu é o nome que escolhi dar para minha imagem e :1.0 é a versão da minha imagem
 
 Podemos verificar que nossa imagem foi salva
 
-  docker images
+`docker images`
 
 Como nossa imagem está salva podemos matar o nosso container, e sempre que quisermos, subir um container a partir da imagem que criamos
 
