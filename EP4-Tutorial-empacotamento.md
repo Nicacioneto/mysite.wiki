@@ -77,11 +77,15 @@ Vamos começar a criar nosso ambiente de desenvolvimento instalando dependência
 `~$ sudo apt-get update`
 `~$ sudo apt-get install python3`
 `~$ apt-get install python-pip`
+`~$ pip3 install django`
+`~$ pip3 install coverage`
+`~$ pip3 install flake8`
+`~$ pip3 install factory_boy`
 `~$ sudo apt-get install git`
+`~$ git clone https://github.com/Nicacioneto/mysite.git`
+`~$ cd mysite`
 
-
-
-vamos verificar as alterações que fizemos em nosso container. Saímos do container ctrl p q
+Com isso, temos um ambiente pronto para executar este projeto. Vamos verificar as alterações que fizemos em nosso container. Saímos do container ctrl p q
 
 `~$ docker diff 'container_id'`
 
