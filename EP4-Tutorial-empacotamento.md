@@ -14,9 +14,38 @@
 Docker: _"Docker é uma ferramenta que permite empacotar uma aplicação com todas as suas dependências em uma unidade padronizada para desenvolvimento de software.” [1]_
 
 
-Primeiramente devemos instalar o docker. Podemos instalar executando o script para adicionar um repositório e instalar o pacote Docker:
+Primeiramente devemos instalar o docker community edition. Podemos instalar facilmente executando o script para adicionar um repositório e instalar o pacote Docker:
 
 `~$ Curl -sSL https://get.docker.com | sh`
+
+Ou para os céticos, seguir a documentação oficial. Neste caso:
+
+`$ sudo apt-get update`
+
+Adicionando o repositório
+
+`$ sudo apt-get install \`
+    `apt-transport-https \`
+    `ca-certificates \`
+    `curl \`
+    `software-properties-common`
+
+Adicionando a chave official GPG do docker
+
+`$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+
+Adicionando o repositório da versão estável para arquitetura amd64:
+
+`$ sudo add-apt-repository \`
+   `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \`
+   `$(lsb_release -cs) \`
+   `stable"`
+
+
+Finalmente instalar o docker Community Edition:
+
+`sudo apt-get install docker-ce`
+
 
 Após instalar o docker podemos inicia-lo
 
@@ -105,9 +134,70 @@ Como nossa imagem está salva podemos matar o nosso container, e sempre que quis
 
 
 
+## Criação e articulação de containers para implantação utilizando o Docker compose
+
+Para utilizar o docker compose, é necessário ter o docker engine instalado, no nosso caso, já instalamos o docker community edition, e necessitamos apenas instalar o docker compose.
+
+Link do binário https://github.com/docker/compose/releases 
+
+Também é possível instalar via pip (Muito mais Fácil, utilize o virtualenv para evitar problemas)
+
+`$ pip install docker-compose`
+
+Agora que já instalamos o docker compose vamos criar os arquivos necessários para automatizar a criação de nossas imagens. Entre no diretório do projeto
+
+`$ cd mysite`
+
+Para prover um container com o docker compose, precisamos criar um Dockerfile, através deste arquivo nossa imagem será construída.
+
+`$ touch DockerFile`
+
+Neste arquivo iremos colocar as seguintes instruções:
+
+FROM python:3
+ADD . /code
+WORKDIR /code
+RUN pip install django\`
+              coverage\`
+                flake8\`
+           factory_boy\`
+CMD python3 manage.py runserver
+
+O que fizemos:
+
+* Definimos que nossa imagem irá iniciar com python3.4 instalado
+* Adicionamos o diretório code dentro de nossa imagem
+* Setamos o diretório de trabalho code
+* Instalamos as dependências necessárias para executar nosso projeto
+* Definimos um comando inicial para o container
+
+Definiremos agora os serviços do docker compose no arquivo docker-compose.yml. 
+
+`$ touch docker-compose.yml`
+
+version: '3'
+
+services:
+  db:
+    image: postgres
+  web:
+    build: .
+    command: python3 manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/code
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+Após a realização das configurações, iremos subir a nossa aplicação
+
+`$ docker-compose up`
+
+
 ## Referências
 
 [1] Aprendendo Docker. Disponível em https://s3.novatec.com.br/capitulos/capitulo-9788575224861.pdf
-
+[2] Documentação Oficial. Disponível em https://docs.docker.com/compose/install/
 
 
