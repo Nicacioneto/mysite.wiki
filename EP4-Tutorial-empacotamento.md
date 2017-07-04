@@ -75,6 +75,7 @@ Podemos verificar que nossa imagem foi salva
 
 Como nossa imagem está salva podemos matar o nosso container, e sempre que quisermos, subir um container a partir da imagem que criamos
 
+`~$ docker run -i -t ambiente/ubuntu:1.0 /bin/bash`
 
 
 
