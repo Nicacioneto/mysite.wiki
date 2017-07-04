@@ -25,9 +25,12 @@ Ou para os céticos, seguir a documentação oficial. Neste caso:
 Adicionando o repositório
 
 `$ sudo apt-get install \`
-    `apt-transport-https \`
-    `ca-certificates \`
-    `curl \`
+    `apt-transport-https \
+`
+    `ca-certificates \
+`
+    `curl \
+`
     `software-properties-common`
 
 Adicionando a chave official GPG do docker
@@ -36,9 +39,12 @@ Adicionando a chave official GPG do docker
 
 Adicionando o repositório da versão estável para arquitetura amd64:
 
-`$ sudo add-apt-repository \`
-   `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \`
-   `$(lsb_release -cs) \`
+`$ sudo add-apt-repository \
+`
+   `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+`
+   `$(lsb_release -cs) \
+`
    `stable"`
 
 
@@ -163,14 +169,21 @@ Para prover um container com o docker compose, precisamos criar um Dockerfile, a
 
 Neste arquivo iremos colocar as seguintes instruções:
 
-FROM python:3
-ADD . /code
-WORKDIR /code
-RUN pip install django\`
-              coverage\`
-                flake8\`
-           factory_boy\`
-CMD python3 manage.py runserver
+`FROM python:3`
+
+`ADD . /code`
+
+`WORKDIR /code`
+
+`RUN pip install django\`
+
+              `coverage\`
+
+                `flake8\`
+
+           `factory_boy\`
+
+`CMD python3 manage.py runserver`
 
 O que fizemos:
 
@@ -187,16 +200,27 @@ Definiremos agora os serviços do docker compose no arquivo docker-compose.yml.
 version: '3'
 
 services:
+
   db:
+
     image: postgres
+
   web:
+
     build: .
+
     command: python3 manage.py runserver 0.0.0.0:8000
+
     volumes:
+
       - .:/code
+
     ports:
+
       - "8000:8000"
+
     depends_on:
+
       - db
 
 Após a realização das configurações, iremos subir a nossa aplicação
