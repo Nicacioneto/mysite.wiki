@@ -25,12 +25,12 @@ Ou para os céticos, seguir a documentação oficial. Neste caso:
 Adicionando o repositório
 
 `$ sudo apt-get install \`
-    `apt-transport-https \
-`
-    `ca-certificates \
-`
-    `curl \
-`
+    `apt-transport-https \`
+
+    `ca-certificates \`
+
+    `curl \`
+
     `software-properties-common`
 
 Adicionando a chave official GPG do docker
@@ -39,13 +39,13 @@ Adicionando a chave official GPG do docker
 
 Adicionando o repositório da versão estável para arquitetura amd64:
 
-`$ sudo add-apt-repository \
-`
-   `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \
-`
-   `$(lsb_release -cs) \
-`
-   `stable"`
+`$ sudo add-apt-repository \`
+
+   `"deb [arch=amd64] https://download.docker.com/linux/ubuntu \`
+
+   `$(lsb_release -cs) \`
+
+   `"stable"`
 
 
 Finalmente instalar o docker Community Edition:
@@ -169,21 +169,23 @@ Para prover um container com o docker compose, precisamos criar um Dockerfile, a
 
 Neste arquivo iremos colocar as seguintes instruções:
 
-`FROM python:3`
 
-`ADD . /code`
+FROM python:3
 
-`WORKDIR /code`
+ADD . /code
 
-`RUN pip install django\`
+WORKDIR /code
 
-              `coverage\`
+RUN pip install django\
 
-                `flake8\`
+              coverage\
 
-           `factory_boy\`
+                flake8\
 
-`CMD python3 manage.py runserver`
+           factory_boy\
+
+CMD python3 manage.py runserver
+
 
 O que fizemos:
 
