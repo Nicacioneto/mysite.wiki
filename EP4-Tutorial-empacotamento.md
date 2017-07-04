@@ -164,21 +164,21 @@ Para prover um container com o docker compose, precisamos criar um Dockerfile, a
 Neste arquivo iremos colocar as seguintes instruções:
 
 
-FROM python:3
+`FROM python:3`
 
-ADD . /code
+`ADD . /code`
 
-WORKDIR /code
+`WORKDIR /code`
 
-RUN pip install django\
+`RUN pip install django\`
 
-              coverage\
+              `coverage\`
 
-                flake8\
+                `flake8\`
 
-           factory_boy\
+           `factory_boy\`
 
-CMD python3 manage.py runserver
+`CMD python3 manage.py runserver`
 
 
 O que fizemos:
@@ -193,31 +193,31 @@ Definiremos agora os serviços do docker compose no arquivo docker-compose.yml.
 
 `$ touch docker-compose.yml`
 
-version: '3'
+`version: '3'`
 
-services:
+`services:`
 
-  db:
+  `db:`
 
-    image: postgres
+    `image: postgres`
 
-  web:
+  `web:`
 
-    build: .
+    `build: .`
 
-    command: python3 manage.py runserver 0.0.0.0:8000
+    `command: python3 manage.py runserver 0.0.0.0:8000`
 
-    volumes:
+    `volumes:`
 
-      - .:/code
+      `- .:/code`
 
-    ports:
+    `ports:`
 
-      - "8000:8000"
+      `- "8000:8000"`
 
-    depends_on:
+    `depends_on:`
 
-      - db
+      `- db`
 
 Após a realização das configurações, iremos subir a nossa aplicação
 
