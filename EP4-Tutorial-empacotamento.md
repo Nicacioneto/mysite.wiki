@@ -24,15 +24,11 @@ Ou para os céticos, seguir a documentação oficial. Neste caso:
 
 Adicionando o repositório
 
-`$ sudo apt-get install \
-
-    apt-transport-https \
-
-    ca-certificates \
-
-    curl \
-
-    software-properties-common`
+`$ sudo apt-get install \`
+    `apt-transport-https \`
+    `ca-certificates \`
+    `curl \`
+    `software-properties-common`
 
 Adicionando a chave official GPG do docker
 
