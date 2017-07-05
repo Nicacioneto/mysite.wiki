@@ -200,9 +200,33 @@ O que fizemos:
 * Instalamos as dependências necessárias para executar nosso projeto
 * Definimos um comando inicial para o container
 
-Definiremos agora os serviços do docker compose no arquivo docker-compose.yml. 
+Definiremos agora os serviços do docker compose no arquivo docker-compose.yml. Vamos esclarecer alguns parâmetros que podem ser colocados no docker-compose.yml:
+
+* build - Indica o caminho para o nosso Dockerfile
+* command - Indica um comando para ser executado no container
+* name - O nome do container
+* dns - Indica o dns server
+* dns_search - Define um search domain para o contêiner
+* dockerfile - Especifica um Dockerfile com nome diferente, um dockerfile alternativo
+* env_file - Especifica um arquivo com variáveis de ambiente
+* environment - Adiciona variáveis de ambiente
+* expose - Expõe a porta do contêiner
+* external_link - Linka contêiners que não estão especificados no dockerfile atual
+* extra_host - Adiciona uma entrada no /etc/hosts do contêiner
+* image - Indica uma imagem para ser utilizada no nosso contêiner, podemos setar a imagem com o build do Dockerfile, ou uma imagem com o parâmetro image.
+* labels - Adiciona metadados ao contêiner
+* links - Linka contêiner atual com outros contêiners que estão dentro do docker-compose
+* log_drive - Indica o formato de log que queremos utilizar
+* net - Modo de uso da rede
+* ports - Expõe a porta do contêiner e a porta do host
+* volumes - Monta volumes dentro do contêiner
+* volumes_from - Monta volumes através de outro contêiner
+
+Vamos criar o nosso docker-compose.yml:
 
 `$ touch docker-compose.yml`
+
+Vamos adicionar as seguintes linhas:
 
 `version: '3'`
 
@@ -230,29 +254,17 @@ Definiremos agora os serviços do docker compose no arquivo docker-compose.yml.
 
       `- db`
 
-Vamos esclarecer alguns parâmetros que podem ser colocados no docker-compose.yml:
-* build - Indica o caminho para o nosso Dockerfile
-* command - Indica um comando para ser executado no container
-* name - O nome do container
-* dns - Indica o dns server
-* dns_search - Define um search domain para o contêiner
-* dockerfile - Especifica um Dockerfile com nome diferente, um dockerfile alternativo
-* env_file - Especifica um arquivo com variáveis de ambiente
-* environment - Adiciona variáveis de ambiente
-* expose - Expõe a porta do contêiner
-* external_link - Linka contêiners que não estão especificados no dockerfile atual
-* extra_host - Adiciona uma entrada no /etc/hosts do contêiner
-* image - Indica uma imagem para ser utilizada no nosso contêiner, podemos setar a imagem com o build do Dockerfile, ou uma imagem com o parâmetro image.
-* labels - Adiciona metadados ao contêiner
-* links - Linka contêiner atual com outros contêiners que estão dentro do docker-compose
-* log_drive - Indica o formato de log que queremos utilizar
-* net - Modo de uso da rede
-* ports - Expõe a porta do contêiner e a porta do host
-* volumes - Monta volumes dentro do contêiner
-* volumes_from - Monta volumes através de outro contêiner
+Neste caso, irei utilizar o banco postgre para meu projeto, então se você está utilizando outro banco em seu projeto django, você deve adicionar as seguintes linhas em seu arquivo settings.py.
 
-
-
+`DATABASES = {`
+    `'default': {`
+        `'ENGINE': 'django.db.backends.postgresql',`
+        `'NAME': 'postgres',`
+        `'USER': 'postgres',`
+        `'HOST': 'db',`
+        `'PORT': 5432,`
+    `}`
+`}`
 
 Após a realização das configurações, iremos subir a nossa aplicação
 
