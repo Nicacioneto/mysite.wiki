@@ -230,6 +230,30 @@ Definiremos agora os serviços do docker compose no arquivo docker-compose.yml.
 
       `- db`
 
+Vamos esclarecer alguns parâmetros que podem ser colocados no docker-compose.yml:
+* Build - Indica o caminho para o nosso Dockerfile
+* Command - Indica um comando para ser executado no container
+* Name - O nome do container
+* dns - Indica o dns server
+* dns_search - Define um search domain para o contêiner
+* dockerfile - Especifica um Dockerfile com nome diferente, um dockerfile alternativo
+* env_file - Especifica um arquivo com variáveis de ambiente
+* environment - Adiciona variáveis de ambiente
+* expose - expõe a porta do contêiner
+* external_link - Linka contêiners que não estão especificados no dockerfile atual
+* extra_host - Adiciona uma entrada no /etc/hosts do contêiner
+* image - Indica uma imagem para ser utilizada no nosso contêiner, podemos setar a imagem com o build do Dockerfile, ou uma imagem com o parâmetro image.
+* labels - adiciona metadados ao contêiner
+* links - linka contêiner atual com outros contêiners que estão dentro do docker-compose
+* log_drive - Indica o formato de log que queremos utilizar
+* net - Modo de uso da rede
+* ports - Expõe a porta do contêiner e a porta do host
+* volumes - Monta volumes dentro do contêiner
+* volumes_from - Monta volumes através de outro contêiner
+
+
+
+
 Após a realização das configurações, iremos subir a nossa aplicação
 
 `$ docker-compose up`
