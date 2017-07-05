@@ -154,11 +154,15 @@ Para instalar a última release disponível
 `$ curl -L https://github.com/docker/compose/releases/download/1.14.0/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose`
 `chmod +x /usr/local/bin/docker-compose`
 
-OBS: Necessita de permissão de root para instalar, então provavelmente só o sudo não será sufuciente.
+OBS: Necessita de permissão de root para instalar, então provavelmente só o sudo não será suficiente.
 
 Também é possível instalar via pip (Muito mais Fácil, utilize o virtualenv para evitar problemas)
 
 `$ pip install docker-compose`
+
+Vamos verificar se o docker-compose está instalado corretamente:
+
+`$ docker-compose --version`
 
 Agora que já instalamos o docker compose vamos criar os arquivos necessários para automatizar a criação de nossas imagens. Entre no diretório do projeto
 
