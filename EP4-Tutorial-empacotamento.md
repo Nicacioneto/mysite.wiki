@@ -5,7 +5,7 @@
 
 #### 1) Criação de um container de desenvolvimento utilizando apenas o Docker
 #### 2) Criação e articulação de containers para implantação utilizando o Docker compose
-#### 3) Container de demonstração registrado no Docker compose
+#### 3) container de demonstração registrado no Docker compose
 #### 4) Boas práticas + otimização das imagens criadas
 
 
@@ -55,7 +55,7 @@ Vamos conferir se o Docker realmente está rodando
 
 `~$ ps -ef | grep docker`
 
-Alguns comandos uteis 
+Alguns comandos uteis
 
 | Comando                                    | Função                                                                                                                                     |
 |--------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
@@ -70,14 +70,14 @@ Alguns comandos uteis
 |
 | $ docker inspect container_id              | Mostra detalhes do container
 |
-| $ docker stats                             | Mostra quanto meu container está consumindo de CPU, Memória e Rede |
-
+| $ docker stats                             | Mostra quanto meu container está consumindo de CPU, Memória e Rede
+|
 | $ docker pull nome_imagem                  | Baixa uma imagem em sua máquina                                                                                                            |
 | $ docker push nome_imagem                  | Envia a imagem para repositório remoto do Docker Hub                                                                                       |
 | $ docker rm/rmi nome_container/nome_imagem | Exclui container ou imagem                                                                                                                 |
 
 
-Vamos verirficar se existe algum Container rodando 
+Vamos verirficar se existe algum container rodando
 
 `~$ docker ps`
 
@@ -155,7 +155,7 @@ Como nossa imagem está salva podemos matar o nosso container, e sempre que quis
 
 Para utilizar o docker compose, é necessário ter o docker engine instalado, no nosso caso, já instalamos o docker community edition, e necessitamos apenas instalar o docker compose.
 
-Link do binário https://github.com/docker/compose/releases 
+Link do binário https://github.com/docker/compose/releases
 
 Para instalar a última release disponível
 
@@ -210,25 +210,28 @@ O que fizemos:
 
 Definiremos agora os serviços do docker compose no arquivo docker-compose.yml. Vamos esclarecer alguns parâmetros que podem ser colocados no docker-compose.yml:
 
-* build - Indica o caminho para o nosso Dockerfile
-* command - Indica um comando para ser executado no container
-* name - O nome do container
-* dns - Indica o dns server
-* dns_search - Define um search domain para o contêiner
-* dockerfile - Especifica um Dockerfile com nome diferente, um dockerfile alternativo
-* env_file - Especifica um arquivo com variáveis de ambiente
-* environment - Adiciona variáveis de ambiente
-* expose - Expõe a porta do contêiner
-* external_link - Linka contêiners que não estão especificados no dockerfile atual
-* extra_host - Adiciona uma entrada no /etc/hosts do contêiner
-* image - Indica uma imagem para ser utilizada no nosso contêiner, podemos setar a imagem com o build do Dockerfile, ou uma imagem com o parâmetro image.
-* labels - Adiciona metadados ao contêiner
-* links - Linka contêiner atual com outros contêiners que estão dentro do docker-compose
-* log_drive - Indica o formato de log que queremos utilizar
-* net - Modo de uso da rede
-* ports - Expõe a porta do contêiner e a porta do host
-* volumes - Monta volumes dentro do contêiner
-* volumes_from - Monta volumes através de outro contêiner
+
+| Parâmetro                                    | Função                                                                                                                                     |
+|--------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+|build | Indica o caminho para o nosso Dockerfile|
+|command| Indica um comando para ser executado no container|
+|name | Indica um comando para ser executado no container |
+|dns | Indica o dns server |
+|dns_search | Define um search domain para o container |
+|dockerfile | Especifica um Dockerfile com nome diferente, um dockerfile alternativo |
+|env_file | Especifica um arquivo com variáveis de ambiente |
+|environment | Adiciona variáveis de ambiente |
+| expose | Expõe a porta do container|
+| external_link | Linka containers que não estão especificados no dockerfile atual|
+| extra_host | Adiciona uma entrada no /etc/hosts do container|
+| image | Indica uma imagem para ser utilizada no nosso container, podemos setar a imagem com o build do Dockerfile, ou uma imagem com o parâmetro image|
+| labels | Adiciona metadados ao container|
+| links | Linka container atual com outros containers que estão dentro do docker-compose|
+| log_drive | Indica o formato de log que queremos utilizar|
+| net | Modo de uso da rede|
+| ports | Expõe a porta do container e a porta do host|
+| volumes | Monta volumes dentro do container|
+| volumes_from | Monta volumes através de outro container|
 
 Vamos criar o nosso docker-compose.yml:
 
@@ -288,9 +291,20 @@ Entramos no link http://0.0.0.0:8000/ e verificamos que nossa aplicação está 
 
 `docker-compose down`
 
+## container de demonstração registrado no Docker compose
+
+Para executar a aplicação:
+
+`$ git clone https://github.com/Nicacioneto/mysite.git`
+
+Entre na pasta do projeto e digite
+
+`$ docker-compose up`
+
+link do container criado https://github.com/Nicacioneto/mysite/blob/master/docker-compose.yml
+link do Dockerfile https://github.com/Nicacioneto/mysite/blob/master/Dockerfile
+
 ## Referências
 
 [1] Aprendendo Docker. Disponível em https://s3.novatec.com.br/capitulos/capitulo-9788575224861.pdf
 [2] Documentação Oficial. Disponível em https://docs.docker.com/compose/install/
-
-
