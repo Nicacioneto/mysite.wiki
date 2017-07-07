@@ -304,6 +304,18 @@ Entre na pasta do projeto e digite
 link do container criado https://github.com/Nicacioneto/mysite/blob/master/docker-compose.yml
 link do Dockerfile https://github.com/Nicacioneto/mysite/blob/master/Dockerfile
 
+Podemos disponibilizar e compartilhar a nossa imagem no dockerHUB, o dockerhub é site que permite que você crie repositórios de forma similar ao github, porém nesses repositórios você irá colocar suas imagens. Para colocar sua imagem primeiramente você deve criar uma conta acessando o link https://hub.docker.com/.
+
+Após isso siga o tutorial de criação de repositório https://docs.docker.com/docker-hub/repos/#creating-a-new-repository-on-docker-hub
+
+Uma funcionalidade mais interessante é a integração com o github para a geração de build automatizada. Desta forma o dockerhub irá buscar automaticamente seus Dockerfiles em seu repositório github e irá construir automaticamente suas imagens. Desta forma, além de compartilhar suas imagens, você estará certificando que eslas estão funcionando corretamente. Então se algum usuário quiser baixar sua imagem, ele irá ver antecipadamente que a build dela está passando, ou seja ela está funcionando corretamente.
+
+Para exemplificar esta funcionalidade eu criei um repositório no dockerhub e ativei a build automatizada a partir do repositório github.
+
+https://hub.docker.com/r/nicacioneto/mysite/builds/
+
+
+
 ## Referências
 
 [1] Aprendendo Docker. Disponível em https://s3.novatec.com.br/capitulos/capitulo-9788575224861.pdf
