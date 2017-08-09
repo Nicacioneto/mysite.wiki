@@ -46,6 +46,10 @@ Finalmente instalar o docker Community Edition:
 
 `sudo apt-get install docker-ce`
 
+Após instalado, para executar qualquer comando do docker você irá precisar utilizar o sudo, para remover este inconveniente. execute este comando:
+
+`sudo usermod -aG docker nomedoseuusuario` onde nomedousuário seria seu usuário no SO mesmo.
+
 
 Após instalar o docker podemos inicia-lo
 
