@@ -64,7 +64,8 @@ Alguns comandos uteis
 | $ docker images                            | Lista as imagens no seu computador                                                                                                         |
 | $ docker rmi image_id                      | Remove a imagem
 |
-| $ docker run -it nome_imagem               | Cria um container utilizando uma imagem existente ou se ela não estiver adicionada a sua listagem de imagens, ele procurará no docker hub. |
+| $ docker run -it nome_imagem               | Cria um container utilizando uma imagem existente ou se ela não estiver adicionada a sua listagem de imagens, ele procurará no docker hub. 
+|
 | $ docker stop/start container_id         | Para o container ou inicia o containers                                                                                                    |
 | $ docker exec container_id command         | Executa um comando dentro do container
 |
