@@ -62,20 +62,16 @@ Alguns comandos uteis
 | $ docker ps                                | Lista os containers em execução                                                                                                            |
 | $ docker ps -a                             | Lista os containers em execução e os desligados                                                                                            |
 | $ docker images                            | Lista as imagens no seu computador                                                                                                         |
-| $ docker rmi image_id                      | Remove a imagem
-|
-| $ docker run -it nome_imagem               | Cria um container utilizando uma imagem existente ou se ela não estiver adicionada a sua listagem de imagens, ele procurará no docker hub. 
-|
-| $ docker stop/start container_id         | Para o container ou inicia o containers                                                                                                    |
-| $ docker exec container_id command         | Executa um comando dentro do container
-|
-| $ docker inspect container_id              | Mostra detalhes do container
-|
-| $ docker stats                             | Mostra quanto meu container está consumindo de CPU, Memória e Rede
-|
+| $ docker rmi image_id                      | Remove a imagem                                                                                                                            |
+| $ docker run -it nome_imagem               | Cria um container utilizando uma imagem existente ou se ela não estiver adicionada a sua listagem de imagens, ele procurará no docker hub. |
+| $ docker stop/start container_id           | Para o container ou inicia o containers                                                                                                    |
+| $ docker exec container_id command         | Executa um comando dentro do container                                                                                                     |
+| $ docker inspect container_id              | Mostra detalhes do container                                                                                                               |
+| $ docker stats                             | Mostra quanto meu container está consumindo de CPU, Memória e Rede                                                                         |
 | $ docker pull nome_imagem                  | Baixa uma imagem em sua máquina                                                                                                            |
 | $ docker push nome_imagem                  | Envia a imagem para repositório remoto do Docker Hub                                                                                       |
 | $ docker rm/rmi nome_container/nome_imagem | Exclui container ou imagem                                                                                                                 |
+|                                            |                                                                                                                                            |
 
 
 Vamos verirficar se existe algum container rodando
