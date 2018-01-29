@@ -161,6 +161,10 @@ Link do binário https://github.com/docker/compose/releases
 Para instalar a última release disponível
 
 `$ curl -L https://github.com/docker/compose/releases/download/1.14.0/docker-compose-`uname -s`-`uname -m` > /usr/local/bin/docker-compose`
+
+
+Configure o nível de acesso
+
 `chmod +x /usr/local/bin/docker-compose`
 
 OBS: Necessita de permissão de root para instalar, então provavelmente só o sudo não será suficiente.
