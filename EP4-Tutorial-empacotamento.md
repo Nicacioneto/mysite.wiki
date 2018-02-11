@@ -16,7 +16,7 @@ Docker: _"Docker é uma ferramenta que permite empacotar uma aplicação com tod
 
 Primeiramente devemos instalar o docker community edition. Podemos instalar facilmente executando o script para adicionar um repositório e instalar o pacote Docker:
 
-`~$ Curl -sSL https://get.docker.com | sh`
+`~$ curl -sSL https://get.docker.com | sh`
 
 Ou para os céticos, seguir a documentação oficial. Neste caso:
 
